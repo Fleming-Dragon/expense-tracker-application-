@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Reports</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<script>
+    if(localStorage.getItem("auth")!=="true") location="login.html";
+</script>
+
+<div class="sidebar">
+    <a href="index.html">Dashboard</a>
+    <a href="add.html">Add Expense</a>
+    <a href="reports.html">Reports</a>
+</div>
+
+<div class="main">
+
+    <h1>Reports</h1>
+
+    <div class="card">
+        <h2>Total ₹ <span id="total">0</span></h2>
+    </div>
+
+    <h3>Category Chart</h3>
+    <canvas id="pie"></canvas>
+
+    <h3>Monthly Trend</h3>
+    <canvas id="line"></canvas>
+
+</div>
+
+<script src="/js/app.js"></script>
+<script>loadExpenses();</script>
+
+</body>
+</html>

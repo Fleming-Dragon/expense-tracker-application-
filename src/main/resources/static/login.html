@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Login</h2>
+
+<input id="username"><br><br>
+<input id="password" type="password"><br><br>
+
+<button onclick="login()">Login</button>
+
+<script>
+    function login(){
+        fetch("/login",{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({
+                username:username.value,
+                password:password.value
+            })
+        }).then(r=>r.json()).then(d=>{
+            if(d.status==="success"){
+                localStorage.setItem("auth","true");
+                location="index.html";
+            } else alert("Wrong login");
+        });
+    }
+</script>
+
+</body>
+</html>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="app.js"></script>

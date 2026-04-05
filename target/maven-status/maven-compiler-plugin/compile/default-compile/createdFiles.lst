@@ -1,4 +1,8 @@
-com\ultimate\expensetracker\ExpenseTrackerApplication.class
-com\example\expensetracker\Expense.class
-com\example\expensetracker\ExpenseRepository.class
-com\example\expensetracker\ExpenseController.class
+com/ultimate/expensetracker/controller/ExpenseController.class
+com/ultimate/expensetracker/repository/UserRepository.class
+com/ultimate/expensetracker/repository/ExpenseRepository.class
+com/ultimate/expensetracker/model/Income.class
+com/ultimate/expensetracker/repository/IncomeRepository.class
+com/ultimate/expensetracker/ExpenseTrackerApplication.class
+com/ultimate/expensetracker/model/Expense.class
+com/ultimate/expensetracker/model/User.class

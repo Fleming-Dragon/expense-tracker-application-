@@ -1,6 +1,6 @@
-package com.example.expensetracker.repository;
+package com.ultimate.expensetracker.repository;
 
-import com.example.expensetracker.model.Expense;
+import com.ultimate.expensetracker.model.Expense;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ExpenseRepository extends JpaRepository<Expense, Long> {

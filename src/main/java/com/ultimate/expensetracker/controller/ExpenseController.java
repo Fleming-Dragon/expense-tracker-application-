@@ -1,7 +1,7 @@
-package com.example.expensetracker.controller;
+package com.ultimate.expensetracker.controller;
 
-import com.example.expensetracker.model.*;
-import com.example.expensetracker.repository.*;
+import com.ultimate.expensetracker.model.*;
+import com.ultimate.expensetracker.repository.*;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;

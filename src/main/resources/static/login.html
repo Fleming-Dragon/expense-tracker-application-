@@ -1,33 +1,77 @@
 <!DOCTYPE html>
 <html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+        }
+
+        .login-card {
+            width: min(100%, 420px);
+            padding: 28px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
+        }
+
+        .login-card h2 {
+            margin-top: 0;
+            margin-bottom: 6px;
+        }
+
+        .login-card p {
+            margin-top: 0;
+            color: #64748b;
+        }
+
+        .login-card button {
+            width: 100%;
+            margin-top: 12px;
+        }
+    </style>
+</head>
 <body>
 
-<h2>Login</h2>
+<div class="login-card">
+    <h2>Login</h2>
+    <p>Sign in to view your dashboard and manage expenses.</p>
 
-<input id="username"><br><br>
-<input id="password" type="password"><br><br>
+    <input id="username" placeholder="Username" autocomplete="username">
+    <input id="password" type="password" placeholder="Password" autocomplete="current-password">
 
-<button onclick="login()">Login</button>
+    <button onclick="login()">Login</button>
+</div>
 
 <script>
-    function login(){
-        fetch("/login",{
-            method:"POST",
-            headers:{"Content-Type":"application/json"},
-            body:JSON.stringify({
-                username:username.value,
-                password:password.value
+    function login() {
+        const usernameEl = document.getElementById("username");
+        const passwordEl = document.getElementById("password");
+
+        fetch("/login", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                username: usernameEl.value,
+                password: passwordEl.value
             })
-        }).then(r=>r.json()).then(d=>{
-            if(d.status==="success"){
-                localStorage.setItem("auth","true");
-                location="index.html";
-            } else alert("Wrong login");
+        }).then(r => r.json()).then(d => {
+            if (d.status === "success") {
+                localStorage.setItem("auth", "true");
+                window.location.href = "/index.html";
+            } else {
+                alert("Wrong login");
+            }
         });
     }
 </script>
 
 </body>
 </html>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="app.js"></script>

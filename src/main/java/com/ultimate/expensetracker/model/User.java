@@ -1,4 +1,4 @@
-package com.example.expensetracker.model;
+package com.ultimate.expensetracker.model;
 
 import jakarta.persistence.*;
 
